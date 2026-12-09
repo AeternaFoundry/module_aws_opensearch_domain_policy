@@ -6,12 +6,19 @@ Required:
     - domain_name
 Optional:
     - region
+    - timeouts (block):
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     access_policies = string
     domain_name     = string
     region          = optional(string)
+    timeouts = optional(object({
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
